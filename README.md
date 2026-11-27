@@ -204,16 +204,4 @@ java -jar dist\NetPulse.jar --both
 
 ---
 
-## 👨‍💻 Project Review Viva Q&A Cheat Sheet
 
-- **Q: Why use TCP instead of UDP for this speed tester?**  
-  *A: TCP provides reliable, ordered data transmission with window scaling. While UDP is used for raw packet loss testing, TCP measures real-world application throughput and reflects standard network transfer performance.*
-- **Q: What is `TCP_NODELAY` and why did you enable it?**  
-  *A: By default, TCP uses Nagle's algorithm, which buffers small outgoing packets to combine them. Setting `TCP_NODELAY = true` disables buffering, allowing immediate transmission of Ping request/response packets for accurate latency measurement.*
-- **Q: Why don't you read/write files to disk during the speed test?**  
-  *A: Writing or reading gigabytes of data to physical hard drives/SSDs introduces disk I/O bottlenecks. NetPulse uses pre-allocated memory buffers to benchmark the true network wire speed rather than storage drive speed.*
-- **Q: How does the application prevent the GUI from freezing during transfer?**  
-  *A: Socket operations run on background threads using an `ExecutorService`. The UI uses `SwingUtilities.invokeLater()` to update Swing components strictly on the Event Dispatch Thread (EDT).*
-
----
-*NetPulse LAN Speed Tester v1.0.0 — Designed and Developed for Academic Review Submission.*
