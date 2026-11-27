@@ -1,0 +1,24 @@
+# Compiled Java files
+bin/
+*.class
+
+# Build and packaged distributions
+dist/
+installer/
+
+# Temporary files
+*.log
+*.tmp
+
+# IDE files
+.idea/
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
